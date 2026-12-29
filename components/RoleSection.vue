@@ -2,10 +2,10 @@
   <section id="role" class="sec band-white" aria-labelledby="role-title">
     <div class="wrap">
       <header class="sec-head">
-        <h2 id="role-title" class="h2 reveal r-mask"><span>What I do for GSUS</span></h2>
+        <h2 id="role-title" class="h2 reveal r-mask"><span>What I’m responsible for</span></h2>
         <p class="sec-lede reveal" style="--d:.08s">
-          GSUS is Deutsche Telekom’s real-estate and procurement organisation. I’m the Product Owner of its
-          Innovation Platform, and my job sits between what the department needs and what we build.
+          I’m the Product Owner of the Innovation Platform, the main application platform for real estate and
+          procurement (GSUS) at Deutsche Telekom.
         </p>
       </header>
 
@@ -24,10 +24,10 @@
 
 <script setup>
 const rows = [
-  { k: 'Strategic planning', text: 'I help plan where GSUS is heading with its applications. That means finding out which problems we have as a department, which ones we share with other departments, and which are worth solving together.' },
-  { k: 'Roadmap', text: 'Every team has requests, and they never all fit at once. I collect them, weigh them against each other and decide with the people involved what comes next, so everyone knows what to expect from us.' },
-  { k: 'Enabling teams', text: 'Teams should be able to run their own applications without becoming infrastructure experts first. I help them move onto our official platform and take what gets in their way back into our planning.' },
-  { k: 'Leading the team', text: 'I lead 11 internal and external engineers on product and technical direction. I set priorities, hold regular 1:1s and shape how the team is put together.' }
+  { k: 'Strategy', text: 'I’m responsible for the strategic planning of the platform across GSUS: which problems we have as a department, which ones we share with other departments, and what we solve together.' },
+  { k: 'Roadmap and architecture', text: 'I own both. I turn the requirements of GSUS and other departments into a roadmap, set the priorities and decide how the platform is built.' },
+  { k: 'Enabling teams', text: 'I make sure teams can bring their own applications onto our official platform and run them there. About 30 projects have a home on it today.' },
+  { k: 'Team', text: 'I lead 11 internal and external engineers as product and technical lead. That covers priorities, delivery, regular 1:1s and how the team is set up.' }
 ];
 </script>
 

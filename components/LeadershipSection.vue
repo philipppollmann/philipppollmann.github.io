@@ -3,7 +3,7 @@
     <div class="wrap">
       <header class="sec-head">
         <h2 id="leadership-title" class="h2 reveal r-mask"><span>How I lead</span></h2>
-        <p class="sec-lede reveal" style="--d:.08s">What people can expect when they work with me.</p>
+        <p class="sec-lede reveal" style="--d:.08s">Three things I hold myself to.</p>
       </header>
 
       <ul class="principles">
@@ -19,9 +19,9 @@
 
 <script setup>
 const principles = [
-  { t: 'Start with the problem', d: 'Teams often arrive with a solution in mind. I ask what is going wrong first, because the better answer is sometimes smaller, or already there.' },
-  { t: 'Bring people to one table', d: 'I like connecting people who have the same problem in different departments. Many plans get easier once they have talked to each other.' },
-  { t: 'Stay close to the work', d: 'I still work on the platform with the team. It keeps my plans honest, and it means I can discuss a decision with the people who have to build it.' }
+  { t: 'Start with the problem', d: 'Before we plan a feature, I want to understand what is going wrong and who it affects.' },
+  { t: 'Bring people to one table', d: 'I connect people from different departments who are dealing with the same problem, so we can plan one solution.' },
+  { t: 'Stay close to the work', d: 'I still work on the platform with the team, because good platform decisions need to be made close to the code.' }
 ];
 </script>
 

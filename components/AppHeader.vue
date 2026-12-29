@@ -32,7 +32,7 @@
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue';
 
 const navItems = [
-  { id: 'role', label: 'My role' },
+  { id: 'role', label: 'Responsibilities' },
   { id: 'platform', label: 'Platform' },
   { id: 'leadership', label: 'Leadership' },
   { id: 'experience', label: 'Experience' },

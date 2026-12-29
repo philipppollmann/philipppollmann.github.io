@@ -4,8 +4,8 @@
       <header class="en-head">
         <h2 id="platform-title" class="h2 reveal r-mask"><span>What the platform makes possible</span></h2>
         <p class="en-lede reveal" style="--d:.08s">
-          About 30 projects run on the Innovation Platform today. Their teams keep ownership of their
-          applications, and we take care of the ground they stand on.
+          Teams stay in charge of their own applications. My team and I are responsible for everything
+          underneath.
         </p>
       </header>
 
@@ -26,10 +26,10 @@
 
 <script setup>
 const outcomes = [
-  { t: 'Teams bring their own apps', d: 'A department with a good idea can build its application and run it on an official Telekom platform, with one team to turn to for help.' },
-  { t: 'Shared problems get solved once', d: 'Login, delivery and policies are part of the platform. Teams can spend their time on what their users asked for.' },
-  { t: 'Departments learn from each other', d: 'When projects from different units share a platform, their needs become visible in one place, and a solution for one can help the next.' },
-  { t: 'AI has a place to run', d: 'We run open-source language models in production, so teams can use them in their own applications.' }
+  { t: 'Teams bring their own apps', d: 'A department can build its own application and run it on an official Telekom platform instead of setting up its own.' },
+  { t: 'Shared problems get solved once', d: 'Login, delivery and policies are part of the platform, so each project doesn’t have to build them again.' },
+  { t: 'Departments plan together', d: 'Requirements from different units come together in one roadmap, where we can see what they have in common.' },
+  { t: 'AI has a place to run', d: 'We run open-source language models in production on the platform.' }
 ];
 </script>
 

@@ -9,13 +9,14 @@
 
       <div class="ab-grid">
         <p class="reveal">
-          Most of my work happens before anything gets built. I talk with our own department and the ones we work
-          with about what is holding them up, look for the problems we have in common, and turn those into a plan
-          that people can agree on.
+          About 30 projects and 600 users depend on it, with applications from across the Telekom organisation.
+          I decide with our department and others which problems the platform should solve, plan the roadmap
+          and lead the engineers who deliver it.
         </p>
         <p class="reveal" style="--d:.08s">
-          I came to this through engineering and still work on the platform myself, so I know what a promise on the
-          roadmap costs the team. Alongside the job I’m studying for an M.Sc. in AI &amp; Business Analytics.
+          I joined Telekom as a dual student in 2021 and took on this role straight after my bachelor’s degree.
+          I still work on the platform myself, and I’m studying for an M.Sc. in AI &amp; Business Analytics
+          alongside the job.
         </p>
       </div>
     </div>
@@ -25,7 +26,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-const statement = "I help teams across Deutsche Telekom turn their own ideas into running applications, on one platform they can share.";
+const statement = "I’m responsible for the platform that Deutsche Telekom’s real-estate and procurement organisation builds its applications on.";
 const words = statement.split(' ');
 
 const statementEl = ref(null);

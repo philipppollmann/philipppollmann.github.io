@@ -9,7 +9,7 @@
           </h1>
           <p class="hero-role">Product Owner &amp; Platform Engineer at Deutsche&nbsp;Telekom</p>
           <p class="hero-value">
-            I work out what our department needs, plan the roadmap and lead the team that helps others bring their own apps onto our platform.
+            I’m responsible for the Innovation Platform: its strategy, its roadmap and the team of 11 behind it.
           </p>
           <div class="hero-cta">
             <a href="mailto:contact@philipppollmann.de" class="btn btn-primary">

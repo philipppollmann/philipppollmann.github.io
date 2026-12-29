@@ -48,7 +48,7 @@
 <script setup>
 const jobs = [
   { now: true, date: 'Jan 2025 – Present', title: 'Product Owner & Platform Engineer, Innovation Platform', org: 'Deutsche Telekom · GSUS, Real Estate & Procurement · Cologne / Bonn',
-    text: 'Plan the strategy and roadmap of the Innovation Platform with GSUS and other departments. Lead a team of 11 internal and external engineers, own the architecture, and help teams bring their applications onto the platform, which now carries about 30 projects with some 600 users.' },
+    text: 'Responsible for strategy, roadmap and architecture of the Innovation Platform, with about 30 projects and 600 users. Product and technical lead of 11 internal and external engineers. Work with GSUS and other departments on shared requirements and bring their teams onto the platform.' },
   { date: 'Oct 2021 – Dec 2024', title: 'Dual Student, Business Informatics', org: 'Deutsche Telekom',
     text: 'Software and cloud engineering across several units and locations.',
     subs: [

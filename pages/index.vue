@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-const desc = 'Philipp Pollmann, Product Owner & Platform Engineer at Deutsche Telekom. I plan strategy and roadmap for the Innovation Platform, lead its team of 11 and help departments bring their own applications onto it.';
+const desc = 'Philipp Pollmann, Product Owner & Platform Engineer at Deutsche Telekom. Responsible for strategy, roadmap and architecture of the Innovation Platform and lead of its team of 11.';
 useHead({
   htmlAttrs: { lang: 'en' },
   title: 'Philipp Pollmann · Product Owner, Platform Strategy & Leadership',
