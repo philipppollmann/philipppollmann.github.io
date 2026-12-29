@@ -5,7 +5,7 @@
         <h2 id="beyond-title" class="eyebrow reveal r-fade">Beyond work</h2>
         <p class="b-text reveal" style="--d:.06s">
           I travel whenever I can, run, ride a road bike and play padel and football. I follow Formula 1 closely,
-          support Fortuna Düsseldorf, and I'm a dedicated home barista.
+          support Fortuna Düsseldorf, and I’m a dedicated home barista.
         </p>
       </div>
     </div>

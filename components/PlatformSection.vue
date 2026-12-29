@@ -1,12 +1,11 @@
 <template>
-  <section id="platform" class="sec" aria-labelledby="platform-title">
+  <section id="platform" class="sec band-white" aria-labelledby="platform-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow reveal r-fade">The platform</p>
         <h2 id="platform-title" class="h2 reveal r-mask"><span>Innovation Platform</span></h2>
         <p class="sec-lede reveal" style="--d:.08s">
-          A cloud-agnostic internal developer platform on Kubernetes for Deutsche Telekom Global Business Services,
-          Real Estate &amp; Procurement. Product owner and platform engineer since January 2025.
+          A cloud-agnostic internal developer platform on Kubernetes for Deutsche Telekom’s real-estate and
+          procurement unit, GSUS. I have been its Product Owner and platform engineer since January 2025.
         </p>
       </header>
 
@@ -34,13 +33,13 @@
 
 <script setup>
 const rows = [
-  { k: 'The job', text: 'Give product teams one dependable, self-service path to production, so they don\'t each rebuild infrastructure, identity and delivery on their own. Today about 30 projects and 600 users rely on the platform.' },
+  { k: 'The job', text: 'Give product teams one dependable, self-service path to production, so they don’t each rebuild infrastructure, identity and delivery on their own.' },
   { k: 'What I own', list: [
     'Platform architecture, kept cloud-agnostic on Kubernetes (AKS/Azure)',
     'Product roadmap and feature planning as Product Owner',
     'Hands-on engineering on the platform itself'
   ] },
-  { k: 'The team', text: '11 internal and external engineers. I set the team up and lead it on product and technical direction, with regular 1:1s, while working alongside it day to day.' },
+  { k: 'The team', text: 'A mixed team of internal and external engineers. I set it up and lead it on product and technical direction, with regular 1:1s, while working alongside it day to day.' },
   { k: 'The stack', stack: [
     { k: 'Runtime', v: 'Kubernetes on Azure (AKS)' },
     { k: 'Delivery', v: 'GitOps with ArgoCD, Terraform / OpenTofu' },
@@ -64,7 +63,7 @@ const rows = [
 .row-v p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 40rem; letter-spacing: -0.01em; }
 .own { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .own li { position: relative; padding-left: 26px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); letter-spacing: -0.01em; }
-.own li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1.5px; background: var(--accent); }
+.own li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--accent); }
 .stack { margin: 0; display: grid; }
 .stack-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
 .stack-row:first-child { border-top: 0; padding-top: 2px; }

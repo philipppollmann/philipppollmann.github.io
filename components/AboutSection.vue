@@ -9,13 +9,13 @@
 
       <div class="ab-grid">
         <p class="reveal">
-          Kubernetes on Azure, GitOps, identity, a Backstage developer portal and self-service tooling.
+          It brings together Kubernetes on Azure, GitOps, identity, a Backstage developer portal and self-service tooling.
           As Product Owner I set the roadmap, own the architecture and lead the engineering team. I stay
           hands-on, because good platform decisions need to be made close to the code.
         </p>
         <p class="reveal" style="--d:.08s">
           What I care about is making complex systems simple, reliable and pleasant to use, and building the
-          teams and communities around them. I share what I learn as open source, and I'm studying for an
+          teams and communities around them. I share what I learn as open source, and I’m studying for an
           M.Sc. in AI &amp; Business Analytics to bring data and AI into platform work.
         </p>
       </div>
@@ -26,7 +26,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-const statement = "I build and lead the internal developer platform that product teams across Deutsche Telekom's real-estate and procurement unit use to ship.";
+const statement = "I build and lead the internal developer platform that product teams across Deutsche Telekom’s real-estate and procurement unit use to ship.";
 const words = statement.split(' ');
 
 const statementEl = ref(null);

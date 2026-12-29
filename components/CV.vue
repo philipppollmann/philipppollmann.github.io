@@ -2,8 +2,7 @@
   <section id="experience" class="sec" aria-labelledby="cv-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow reveal r-fade">Experience</p>
-        <h2 id="cv-title" class="h2 reveal r-mask"><span>Career so far</span></h2>
+        <h2 id="cv-title" class="h2 reveal r-mask"><span>Experience</span></h2>
         <p class="sec-lede reveal" style="--d:.08s">Deutsche Telekom since 2021: from dual student across several units to owning and leading a platform.</p>
       </header>
 
@@ -41,15 +40,6 @@
             </li>
           </ul>
         </div>
-        <div class="edu-col">
-          <h3 class="edu-h reveal r-fade">Certification</h3>
-          <ul class="edu-list">
-            <li class="edu-row reveal">
-              <span class="edu-t">AWS Certified Cloud Practitioner</span>
-              <span class="edu-o">Amazon Web Services</span>
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
@@ -67,8 +57,7 @@ const jobs = [
       { date: 'Jul – Aug 2023', t: 'Magyar Telekom, Budapest', d: 'IoT sensor configuration, automation and compliance.' },
       { date: 'Feb – Jul 2023', t: 'T-Systems, AWS Powerhouse', d: 'Microservices and cloud deployments on AWS with Terraform.' },
       { date: 'Oct 2021 – Feb 2023', t: 'GSUS Real Estate Management', d: 'Microservices and data tooling with C#, Python and Azure.' }
-    ] },
-  { date: 'Jan 2017', title: 'Internship', org: 'PeopleWare (formerly Invision AG)', text: 'First steps in software development with Ruby and TypeScript.' }
+    ] }
 ];
 const education = [
   { t: 'M.Sc. AI & Business Analytics', o: 'FOM University of Applied Sciences, Cologne', date: 'Sep 2025 – Feb 2028', note: 'in progress' },
@@ -93,7 +82,7 @@ const education = [
   .tl-row { grid-template-columns: 228px minmax(0, 1fr); column-gap: 64px; padding-bottom: 64px; }
   .tl-date { grid-column: 1; grid-row: 1; padding-top: 4px; }
   .tl-main { grid-column: 2; grid-row: 1; }
-  .tl-node { position: absolute; left: calc(var(--rail-x) - 5px); top: 3px; margin: 0; }
+  .tl-node { position: absolute; left: calc(var(--rail-x) - 5px); top: 11px; margin: 0; }
 }
 .tl-row.now .tl-node { background: var(--accent); border-color: var(--accent); }
 .tl-title { font-weight: 600; font-size: clamp(21px, 2vw, 26px); letter-spacing: -0.025em; line-height: 1.25; color: var(--ink); text-wrap: balance; }
@@ -108,10 +97,10 @@ const education = [
 .sub-d { font-size: 15.5px; color: var(--muted); line-height: 1.55; }
 
 .edu { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: 48px 32px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .edu { grid-template-columns: repeat(12, minmax(0, 1fr)); } .edu-col:first-child { grid-column: 1 / 8; } .edu-col:last-child { grid-column: 9 / 13; } .edu { padding-left: 0; } }
-.edu-h { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-bottom: 16px; border-bottom: 1px solid var(--line-2); }
+.edu-h { font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); padding-bottom: 16px; border-bottom: 1px solid var(--line-2); }
 .edu-list { list-style: none; margin: 0; padding: 0; }
 .edu-row { display: grid; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .edu-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; } .edu-t, .edu-o { grid-column: 1; } .edu-m { grid-column: 2; grid-row: 1; padding-top: 3px; } }
 .edu-t { font-weight: 600; font-size: 19px; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
 .edu-o { font-size: 16px; color: var(--muted); }
 .edu-m { font-size: 15px; color: var(--faint); }

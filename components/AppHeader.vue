@@ -18,7 +18,12 @@
       </nav>
 
       <a href="#contact" class="btn btn-primary hdr-cta">Contact</a>
+      <button ref="menuBtn" type="button" class="menu-btn" :aria-expanded="open" aria-controls="mobile-menu" @click="open = !open">{{ open ? 'Close' : 'Menu' }}</button>
     </div>
+    <nav v-show="open" id="mobile-menu" class="mnav" aria-label="Mobile">
+      <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" @click="open = false">{{ item.label }}</a>
+      <a href="#contact" @click="open = false">Contact</a>
+    </nav>
     <span class="hdr-progress" aria-hidden="true" :style="`transform: scaleX(${progress})`"></span>
   </header>
 </template>
@@ -36,6 +41,9 @@ const navItems = [
 const linkEls = [];
 const activeIdx = ref(-1);
 const scrolled = ref(false);
+const open = ref(false);
+const menuBtn = ref(null);
+const onKey = (e) => { if (e.key === 'Escape' && open.value) { open.value = false; menuBtn.value?.focus(); } };
 const progress = ref(0);
 const line = reactive({ x: 0, w: 0, show: false });
 const lineStyle = computed(() => `transform: translateX(${line.x}px) scaleX(${line.show ? 1 : 0}); width: ${line.w}px`);
@@ -69,12 +77,14 @@ const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  window.addEventListener('keydown', onKey);
   update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveTo(activeIdx.value));
 });
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll);
   window.removeEventListener('resize', onScroll);
+  window.removeEventListener('keydown', onKey);
   cancelAnimationFrame(raf);
 });
 </script>
@@ -112,9 +122,13 @@ onUnmounted(() => {
 }
 .hdr-cta { min-height: 40px; padding: 8px 16px; font-size: 14.5px; margin-left: 12px; }
 
+.menu-btn, .mnav { display: none; }
 @media (max-width: 860px) {
-  .nav { display: none; }
+  .nav, .hdr-cta { display: none; }
   .hdr { height: 64px; }
-  .hdr-cta { min-height: 44px; }
+  .menu-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface); font-size: 15px; font-weight: 600; color: var(--ink); touch-action: manipulation; }
+  .mnav { display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 8px var(--gutter) 20px; background: #fff; border-bottom: 1px solid var(--line-2); box-shadow: 0 24px 40px -28px rgba(18, 20, 23, .35); }
+  .mnav a { display: flex; align-items: center; min-height: 52px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); border-top: 1px solid var(--line); }
+  .mnav a:first-child { border-top: 0; }
 }
 </style>
