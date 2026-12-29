@@ -48,8 +48,7 @@
 <script setup>
 const jobs = [
   { now: true, date: 'Jan 2025 – Present', title: 'Product Owner & Platform Engineer, Innovation Platform', org: 'Deutsche Telekom · GSUS, Real Estate & Procurement · Cologne / Bonn',
-    text: 'Own architecture, roadmap and feature planning for a cloud-agnostic internal developer platform on Kubernetes (AKS/Azure), used by about 30 projects and 600 users. Lead a team of 11 internal and external engineers, from team setup to 1:1s, while staying hands-on.',
-    tags: ['Kubernetes', 'ArgoCD', 'Kyverno', 'Keycloak', 'Backstage', 'Terraform / OpenTofu', 'vLLM', 'MLflow'] },
+    text: 'Plan the strategy and roadmap of the Innovation Platform with GSUS and other departments. Lead a team of 11 internal and external engineers, own the architecture, and help teams bring their applications onto the platform, which now carries about 30 projects with some 600 users.' },
   { date: 'Oct 2021 – Dec 2024', title: 'Dual Student, Business Informatics', org: 'Deutsche Telekom',
     text: 'Software and cloud engineering across several units and locations.',
     subs: [

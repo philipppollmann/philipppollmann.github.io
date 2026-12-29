@@ -1,9 +1,9 @@
 <template>
-  <section id="leadership" class="sec band-tint" aria-labelledby="leadership-title">
+  <section id="leadership" class="sec" aria-labelledby="leadership-title">
     <div class="wrap">
       <header class="sec-head">
-        <h2 id="leadership-title" class="h2 reveal r-mask"><span>How I lead a platform team</span></h2>
-        <p class="sec-lede reveal" style="--d:.08s">Three things that guide how I make decisions and how I run the team.</p>
+        <h2 id="leadership-title" class="h2 reveal r-mask"><span>How I lead</span></h2>
+        <p class="sec-lede reveal" style="--d:.08s">What people can expect when they work with me.</p>
       </header>
 
       <ul class="principles">
@@ -19,9 +19,9 @@
 
 <script setup>
 const principles = [
-  { t: 'Make complex systems simple', d: 'A platform succeeds when it feels simple, reliable and pleasant to use. That is the bar for every decision, from architecture to the developer portal.' },
-  { t: 'Decide close to the code', d: 'I stay hands-on in the platform, because good platform decisions need to be made close to the code, not only in planning documents.' },
-  { t: 'Build the team and the community', d: 'Platforms are made by people. I care about building the team that runs it and the community of engineers around it, and I share what I learn as open source.' }
+  { t: 'Start with the problem', d: 'Teams often arrive with a solution in mind. I ask what is going wrong first, because the better answer is sometimes smaller, or already there.' },
+  { t: 'Bring people to one table', d: 'I like connecting people who have the same problem in different departments. Many plans get easier once they have talked to each other.' },
+  { t: 'Stay close to the work', d: 'I still work on the platform with the team. It keeps my plans honest, and it means I can discuss a decision with the people who have to build it.' }
 ];
 </script>
 

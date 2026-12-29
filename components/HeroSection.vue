@@ -9,7 +9,7 @@
           </h1>
           <p class="hero-role">Product Owner &amp; Platform Engineer at Deutsche&nbsp;Telekom</p>
           <p class="hero-value">
-            I build the internal developer platform that product teams ship on, and lead the engineers behind it.
+            I work out what our department needs, plan the roadmap and lead the team that helps others bring their own apps onto our platform.
           </p>
           <div class="hero-cta">
             <a href="mailto:contact@philipppollmann.de" class="btn btn-primary">
@@ -47,9 +47,9 @@
 
 <script setup>
 const facts = [
-  { n: 11, l: 'Engineers in my team, internal and external' },
-  { pre: '~', n: 30, l: 'Projects running on the platform' },
-  { pre: '~', n: 600, l: 'Platform users' },
+  { n: 11, l: 'People in the team I lead, internal and external' },
+  { pre: '~', n: 30, l: 'Projects running on our platform' },
+  { pre: '~', n: 600, l: 'People using it' },
   { v: '2021', l: 'Joined Deutsche Telekom' }
 ];
 </script>

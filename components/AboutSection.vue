@@ -9,14 +9,13 @@
 
       <div class="ab-grid">
         <p class="reveal">
-          It brings together Kubernetes on Azure, GitOps, identity, a Backstage developer portal and self-service tooling.
-          As Product Owner I set the roadmap, own the architecture and lead the engineering team. I stay
-          hands-on, because good platform decisions need to be made close to the code.
+          Most of my work happens before anything gets built. I talk with our own department and the ones we work
+          with about what is holding them up, look for the problems we have in common, and turn those into a plan
+          that people can agree on.
         </p>
         <p class="reveal" style="--d:.08s">
-          What I care about is making complex systems simple, reliable and pleasant to use, and building the
-          teams and communities around them. I share what I learn as open source, and I’m studying for an
-          M.Sc. in AI &amp; Business Analytics to bring data and AI into platform work.
+          I came to this through engineering and still work on the platform myself, so I know what a promise on the
+          roadmap costs the team. Alongside the job I’m studying for an M.Sc. in AI &amp; Business Analytics.
         </p>
       </div>
     </div>
@@ -26,7 +25,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-const statement = "I build and lead the internal developer platform that product teams across Deutsche Telekom’s real-estate and procurement unit use to ship.";
+const statement = "I help teams across Deutsche Telekom turn their own ideas into running applications, on one platform they can share.";
 const words = statement.split(' ');
 
 const statementEl = ref(null);

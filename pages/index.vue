@@ -3,7 +3,8 @@
     <main id="main">
       <HeroSection />
       <AboutSection />
-      <PlatformSection />
+      <RoleSection />
+      <EnablementSection />
       <LeadershipSection />
       <CV />
       <ProjectsSection />
@@ -14,17 +15,17 @@
 </template>
 
 <script setup>
-const desc = 'Philipp Pollmann, Product Owner & Platform Engineer at Deutsche Telekom. I build and lead the internal developer platform for Telekom\'s real-estate and procurement unit: Kubernetes on Azure, GitOps, identity and a Backstage developer portal.';
+const desc = 'Philipp Pollmann, Product Owner & Platform Engineer at Deutsche Telekom. I plan strategy and roadmap for the Innovation Platform, lead its team of 11 and help departments bring their own applications onto it.';
 useHead({
   htmlAttrs: { lang: 'en' },
-  title: 'Philipp Pollmann · Platform Engineering & Leadership',
+  title: 'Philipp Pollmann · Product Owner, Platform Strategy & Leadership',
   meta: [
     { charset: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
     { name: 'description', content: desc },
     { name: 'theme-color', content: '#fafafa' },
     { name: 'color-scheme', content: 'light' },
-    { property: 'og:title', content: 'Philipp Pollmann · Platform Engineering & Leadership' },
+    { property: 'og:title', content: 'Philipp Pollmann · Product Owner, Platform Strategy & Leadership' },
     { property: 'og:description', content: desc },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://philipp.pollmann.rocks/' },
