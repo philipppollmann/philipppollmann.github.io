@@ -3,10 +3,10 @@ export default defineNuxtConfig({
       baseURL: '/',
       buildAssetsDir: 'assets',
       head: {
-          htmlAttrs: { lang: 'en', style: 'background:#f6f4ef' },
-          bodyAttrs: { style: 'background:#f6f4ef' },
+          htmlAttrs: { lang: 'en', style: 'background:#0c1511' },
+          bodyAttrs: { style: 'background:#0c1511' },
           style: [
-              { children: 'html,body{background:#f6f4ef;color:#1b1a18}' }
+              { children: 'html,body{background:#0c1511;color:#ece5d6}' }
           ],
           link: [
               { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
