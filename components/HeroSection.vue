@@ -1,40 +1,52 @@
 <template>
-  <section id="home" ref="root" class="hero" aria-labelledby="hero-title">
-    <div class="hero-media" aria-hidden="true">
-      <video ref="vid" class="hero-video" :class="{ ready }"
-             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_082855_33e4e0ed-977a-4046-8463-3e4e2a1d12ce.mp4"
-             autoplay muted loop playsinline preload="auto"
-             @loadeddata="ready = true" @canplay="ready = true"></video>
-      <div class="hero-tint"></div>
+  <section id="home" ref="root" class="hero" aria-labelledby="hero-title" @pointermove="onMove" @pointerleave="pointer = false">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="dots"></div>
+      <div ref="hi" class="dots dots-hi"></div>
     </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
 
-    <div class="hero-inner wrap">
-      <p class="label rise" style="--d:.35s">Cologne, Germany</p>
+    <div class="wrap hero-inner">
+      <p class="pill rise" style="--d:.1s"><span class="pulse" aria-hidden="true"></span>Product Owner &amp; Platform Engineer<span class="pill-at">at Deutsche Telekom</span></p>
 
       <h1 id="hero-title" class="hero-title">
-        <span class="line"><span style="--d:.45s">Philipp</span></span>
-        <span class="line line-2"><span style="--d:.62s">Pollmann</span></span>
+        <span class="line"><span style="--d:.16s">Philipp</span></span>
+        <span class="line"><span style="--d:.26s">Pollmann</span></span>
       </h1>
 
-      <div class="hero-body">
-        <p class="hero-lede rise" style="--d:.95s">
+      <div class="hero-foot">
+        <p class="hero-lede rise" style="--d:.42s">
           Platform engineer at Deutsche Telekom. I build internal developer platforms and run
           open-source AI on Kubernetes, and care as much about how things feel as how they work.
         </p>
-        <div class="hero-ctas rise" style="--d:1.1s">
-          <a href="#contact" class="btn btn-solid">Get in touch<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <div class="hero-ctas rise" style="--d:.5s">
+          <a href="#contact" class="btn btn-dark">Get in touch<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           <a href="#cv" class="btn btn-ghost">View my CV</a>
         </div>
+        <p class="hint rise" style="--d:.58s" aria-hidden="true">
+          <span>Press</span><kbd class="kbd">1</kbd><span class="hint-dash">–</span><kbd class="kbd">4</kbd><span>to jump around,</span><kbd class="kbd">C</kbd><span>to say hi</span>
+        </p>
       </div>
 
-      <div class="hero-bar rise" style="--d:1.25s">
-        <span class="label">Product Owner &amp; Platform Engineer</span>
-        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
-          <span class="cue-line" aria-hidden="true"></span>
-        </a>
-        <span class="label hero-bar-right">Deutsche Telekom AG <span class="faint">· GSUS</span></span>
+      <div class="term rise" style="--d:.36s" role="img" :aria-label="termLabel">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-title">philipp@cologne: ~</span>
+          <span class="term-shell">zsh</span>
+        </div>
+        <div class="term-body" aria-hidden="true">
+          <div v-for="(row, i) in rows" :key="i" class="term-row" :class="[row.kind, row.tone, { on: isOn(i) }]">
+            <template v-if="row.kind === 'cmd'"><span class="ps">$</span> {{ row.text.slice(0, shown[i]) }}<span v-if="active === i" class="caret"></span></template>
+            <template v-else>{{ row.text }}</template>
+          </div>
+          <div class="term-row cmd" :class="{ on: done }"><span class="ps">$</span> <span v-if="done" class="caret blink"></span></div>
+        </div>
       </div>
+    </div>
+
+    <div class="wrap hero-bar rise" style="--d:.7s">
+      <span class="bar-item">Cologne, Germany<span class="bar-dim"> · 50.94° N, 6.96° E</span></span>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span class="cue-line" aria-hidden="true"></span></a>
+      <span class="bar-item bar-right">Local time <span class="bar-time">{{ time }}</span></span>
     </div>
   </section>
 </template>
@@ -42,104 +54,207 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-const ready = ref(false);
-const vid = ref(null);
-const root = ref(null);
-let raf = 0;
+const rows = [
+  { kind: 'cmd', text: 'whoami' },
+  { kind: 'out', text: 'philipp · product owner & platform engineer' },
+  { kind: 'cmd', text: 'kubectl get team -n innovation-platform' },
+  { kind: 'out', text: 'NAME               READY   MODE', tone: 'dim' },
+  { kind: 'out', text: 'devops-engineers   7/7     hands-on' },
+  { kind: 'cmd', text: 'echo $LOCATION' },
+  { kind: 'out', text: 'Cologne, Germany' },
+  { kind: 'cmd', text: 'tfdiff --dev ./env/dev --prod ./env/prod' },
+  { kind: 'out', text: 'Comparing dev -> prod', tone: 'hot' }
+];
+const termLabel = 'Terminal: whoami — Philipp, product owner and platform engineer; a team of seven DevOps engineers; based in Cologne; running tfdiff.';
 
-function paint() {
+const shown = ref(rows.map(() => 0));
+const active = ref(-1);
+const done = ref(false);
+const time = ref('--:--');
+const root = ref(null);
+const hi = ref(null);
+const pointer = ref(false);
+
+function isOn(i) { return rows[i].kind === 'cmd' ? (shown.value[i] > 0 || active.value === i) : shown.value[i] > 0; }
+
+let alive = true;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function play() {
+  await sleep(900);
+  for (let i = 0; i < rows.length && alive; i++) {
+    const row = rows[i];
+    if (row.kind === 'cmd') {
+      active.value = i;
+      await sleep(320);
+      for (let c = 1; c <= row.text.length && alive; c++) {
+        shown.value[i] = c;
+        await sleep(22 + Math.random() * 34);
+      }
+      await sleep(260);
+    } else {
+      active.value = -1;
+      shown.value[i] = 1;
+      await sleep(90);
+    }
+  }
+  active.value = -1;
+  done.value = true;
+}
+
+/* the dot field: an orange light that follows the cursor, drifts when idle */
+let raf = 0, io = null, visible = true, tick = 0;
+let x = 0, y = 0, tx = 0, ty = 0;
+function onMove(e) {
+  const r = root.value.getBoundingClientRect();
+  tx = e.clientX - r.left; ty = e.clientY - r.top; pointer.value = true;
+}
+function frame(t) {
   raf = 0;
   const el = root.value;
-  if (!el) return;
+  if (!el || !visible) return;
+  if (!pointer.value) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    tx = w * (0.72 + 0.16 * Math.sin(t / 4200));
+    ty = h * (0.42 + 0.18 * Math.sin(t / 3100 + 1));
+  }
+  x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+  if (hi.value) { hi.value.style.setProperty('--mx', `${x.toFixed(1)}px`); hi.value.style.setProperty('--my', `${y.toFixed(1)}px`); }
   const p = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight || 1)));
   el.style.setProperty('--p', p.toFixed(4));
+  raf = requestAnimationFrame(frame);
 }
-const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+
+function clock() {
+  const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  time.value = f.format(new Date());
+}
 
 onMounted(() => {
-  const v = vid.value;
-  if (v && v.readyState >= 2) ready.value = true;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { if (v) v.pause(); return; }
-  paint();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  clock(); tick = setInterval(clock, 15000);
+  const el = root.value;
+  x = tx = el.offsetWidth * 0.72; y = ty = el.offsetHeight * 0.42;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    shown.value = rows.map(r => (r.kind === 'cmd' ? r.text.length : 1));
+    done.value = true;
+    if (hi.value) { hi.value.style.setProperty('--mx', `${x}px`); hi.value.style.setProperty('--my', `${y}px`); }
+    return;
+  }
+  play();
+  io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); });
+  io.observe(el);
+  raf = requestAnimationFrame(frame);
 });
-onUnmounted(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); });
+onUnmounted(() => { alive = false; cancelAnimationFrame(raf); clearInterval(tick); if (io) io.disconnect(); });
 </script>
 
 <style scoped>
-.hero { --p: 0; position: relative; min-height: 100vh; min-height: 100dvh; display: flex; overflow: hidden; isolation: isolate; background: var(--bg); }
+.hero { --p: 0; position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: 64px; overflow: hidden; isolation: isolate; }
 
-/* media: slow parallax on scroll, slow drift while idle */
-.hero-media {
-  position: absolute; inset: -4% 0; z-index: -3;
-  transform: translate3d(0, calc(var(--p) * 16vh), 0);
-  will-change: transform;
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translate3d(0, calc(var(--p) * 10vh), 0); }
+.hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(250, 250, 250, 0), var(--bg)); }
+.dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, #c6c6cd 1px, transparent 1.6px);
+  background-size: 24px 24px; background-position: -1px -1px; background-repeat: repeat;
+  -webkit-mask-image: radial-gradient(110% 85% at 72% 38%, #000 0%, rgba(0, 0, 0, .5) 45%, transparent 78%);
+  mask-image: radial-gradient(110% 85% at 72% 38%, #000 0%, rgba(0, 0, 0, .5) 45%, transparent 78%);
+  animation: dotsIn 1.4s .05s var(--ease) both;
 }
-.hero-video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%;
-  opacity: 0; transform: scale(1.14);
-  filter: saturate(.55) brightness(.6) contrast(1.08);
+.dots-hi {
+  background-image: radial-gradient(circle at 1px 1px, var(--accent) 1.4px, transparent 1.9px);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 70%) var(--my, 40%), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 72%);
+  mask-image: radial-gradient(240px circle at var(--mx, 70%) var(--my, 40%), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 72%);
 }
-.hero-video.ready { animation: vidIn 2.8s var(--ease) both, drift 36s 2.8s ease-in-out infinite alternate; }
-@keyframes vidIn { from { opacity: 0; transform: scale(1.14); } to { opacity: 1; transform: scale(1.04); } }
-@keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.1) translate3d(-1.2%, 0, 0); } }
-/* bottle-green colour grade over the grey lake */
-.hero-tint { position: absolute; inset: 0; background: #12382a; mix-blend-mode: color; opacity: .55; }
-.hero-scrim {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(12, 21, 17, .78) 0%, rgba(12, 21, 17, .35) 48%, rgba(12, 21, 17, .05) 100%),
-    linear-gradient(180deg, rgba(12, 21, 17, .55) 0%, rgba(12, 21, 17, 0) 22%, rgba(12, 21, 17, .2) 60%, #0c1511 100%);
-}
+@keyframes dotsIn { from { opacity: 0; transform: scale(1.04); } }
 
 .hero-inner {
-  display: flex; flex-direction: column; padding-top: 124px; padding-bottom: 28px; min-height: inherit;
-  opacity: calc(1 - var(--p) * 1.25);
-  transform: translate3d(0, calc(var(--p) * -7vh), 0);
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
+  grid-template-areas: "pill pill" "title term" "foot term";
+  column-gap: 56px; align-content: center; padding-top: clamp(32px, 7vh, 88px); padding-bottom: 48px;
+  transform: translate3d(0, calc(var(--p) * -5vh), 0);
 }
+
+.pill {
+  grid-area: pill; justify-self: start; margin-bottom: 28px;
+  display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px 6px 11px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-card);
+  font: 500 12.5px/1.3 var(--mono); color: var(--ink-2);
+}
+.pill-at { color: var(--muted); margin-left: -2px; }
+.pill-at::before { content: " "; }
+.pulse { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: 0; animation: ping 2.4s 1.2s var(--ease) infinite; }
+@keyframes ping { 0% { opacity: .7; transform: scale(.5); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
 
 .hero-title {
-  margin-top: auto;
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(4rem, 12.6vw, 11.6rem); line-height: .9; letter-spacing: -0.035em;
-  text-shadow: 0 18px 48px rgba(0, 0, 0, .35);
+  grid-area: title; align-self: end;
+  font-weight: 700; font-size: clamp(3.6rem, 9.6vw, 9.4rem); line-height: .9; letter-spacing: -0.058em; color: var(--ink);
 }
-.hero-title .line { display: block; overflow: hidden; padding: 0 .06em .1em 0; margin-bottom: -.1em; }
-.hero-title .line > span { display: inline-block; animation: lineUp 1.4s var(--ease) both; animation-delay: var(--d); }
-.hero-title .line-2 { padding-left: .9em; }
-@keyframes lineUp { from { transform: translate3d(0, 112%, 0) rotate(1.5deg); } }
+.hero-title .line { display: block; overflow: hidden; padding: 0 .08em .1em 0; margin-bottom: -.1em; }
+.hero-title .line > span { display: inline-block; animation: lineUp 1s var(--ease) both; animation-delay: var(--d); }
+@keyframes lineUp { from { transform: translate3d(0, 105%, 0); } }
 
-.hero-body { margin-top: clamp(28px, 4vh, 48px); display: grid; grid-template-columns: 1fr; gap: 28px; align-items: end; }
-@media (min-width: 1000px) { .hero-body { grid-template-columns: minmax(0, 31rem) 1fr; } .hero-ctas { justify-self: end; } }
-.hero-lede { font-size: clamp(16.5px, 1.3vw, 19px); line-height: 1.6; color: var(--ink-80); text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-foot { grid-area: foot; margin-top: clamp(28px, 4vh, 44px); }
+.hero-lede { max-width: 33rem; font-size: clamp(16.5px, 1.25vw, 18.5px); line-height: 1.55; color: var(--muted); }
+.hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.hint { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 12.5px/1.4 var(--mono); color: var(--faint); }
+.hint-dash { margin: 0 -2px; }
+
+/* terminal: types his role, line by line */
+.term {
+  grid-area: term; align-self: center; width: 100%;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(11, 11, 12, .03), 0 30px 70px -30px rgba(11, 11, 12, .28), 0 8px 20px -12px rgba(11, 11, 12, .1);
+}
+.term-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.term-dots { display: inline-flex; gap: 6px; }
+.term-dots i { width: 10px; height: 10px; border-radius: 50%; background: #d9d9de; }
+.term-title { font: 500 12px/1 var(--mono); color: var(--muted); }
+.term-shell { justify-self: end; font: 500 11px/1 var(--mono); color: var(--faint); padding: 3px 6px; border: 1px solid var(--line-2); border-radius: 4px; }
+.term-body { padding: 16px 18px 18px; font: 400 13px/1.8 var(--mono); color: var(--ink-2); }
+.term-row { white-space: pre-wrap; word-break: break-word; min-height: 1.8em; visibility: hidden; }
+.term-row.on { visibility: visible; }
+.term-row.out { color: var(--muted); }
+.term-row.out.on { animation: outIn .3s var(--ease) both; }
+.term-row.dim { color: var(--faint); }
+.term-row.hot { color: var(--accent-ink); }
+.term-row.cmd { color: var(--ink); }
+.ps { color: var(--accent-ink); font-weight: 500; }
+.caret { display: inline-block; width: .58em; height: 1.15em; margin-left: 1px; vertical-align: -.2em; background: var(--accent); }
+.caret.blink { animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes outIn { from { opacity: 0; transform: translate3d(-4px, 0, 0); } }
 
 .hero-bar {
-  margin-top: clamp(32px, 5vh, 56px); padding-top: 20px; border-top: 1px solid var(--line-2);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding-top: 14px; padding-bottom: 18px; border-top: 1px solid var(--line);
+  font: 500 12px/1.4 var(--mono); color: var(--muted);
 }
-.hero-bar-right { justify-self: end; }
-.faint { color: var(--faint); margin-left: .35em; }
-
-/* scroll cue: a hairline that keeps falling */
+.bar-dim { color: var(--faint); }
+.bar-right { justify-self: end; }
+.bar-time { color: var(--ink); font-variant-numeric: tabular-nums; }
 .scroll-cue { display: block; width: 44px; height: 44px; position: relative; }
-.cue-line { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: var(--line-2); overflow: hidden; }
-.cue-line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--ink); animation: fall 2.4s var(--ease-soft) infinite; }
+.cue-line { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); overflow: hidden; }
+.cue-line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--ink); animation: fall 2s var(--ease-soft) infinite; }
 @keyframes fall { from { transform: translateY(-110%); } to { transform: translateY(260%); } }
 
-.rise { animation: rise 1.1s var(--ease) both; animation-delay: var(--d, 0s); }
-@keyframes rise { from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px); } }
+.rise { animation: rise .8s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(4px); } }
 
+@media (hover: none) { .hint { display: none; } }
+@media (max-width: 999px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pill" "title" "foot" "term"; padding-top: 36px; }
+  .term { margin-top: 44px; max-width: 560px; }
+}
 @media (max-width: 760px) {
-  .hero-inner { padding-top: 104px; padding-bottom: 20px; }
-  .hero-video { object-position: 58% 50%; }
-  .hero-scrim { background: linear-gradient(180deg, rgba(12, 21, 17, .6) 0%, rgba(12, 21, 17, .1) 30%, rgba(12, 21, 17, .45) 62%, #0c1511 100%); }
-  .hero-title { font-size: clamp(3.5rem, 19vw, 5.4rem); }
-  .hero-title .line-2 { padding-left: .5em; }
-  .hero-bar { grid-template-columns: 1fr auto; }
-  .hero-bar > .label:first-child { display: none; }
-  .scroll-cue { order: 2; }
-  .hero-bar-right { justify-self: start; font-size: 11px; }
+  .hero { padding-top: 60px; }
+  .hero-title { font-size: clamp(3.3rem, 18.5vw, 5.4rem); }
+  .pill { font-size: 11.5px; margin-bottom: 22px; }
+  .pill-at { display: none; }
+  .term-body { font-size: 11.5px; padding: 14px; }
   .hero-ctas .btn { flex: 1 1 auto; }
+  .hint { display: none; }
+  .hero-bar { grid-template-columns: 1fr auto; font-size: 11px; }
+  .bar-dim, .scroll-cue { display: none; }
 }
 </style>

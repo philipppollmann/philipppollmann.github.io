@@ -1,5 +1,5 @@
-// Adds a `js` class (so reveals only hide content when JS runs) and
-// fades sections in once as they enter the viewport.
+// Adds a `js` class (so reveals only hide content when JS runs), reveals
+// elements once as they enter the viewport, and drives the card spotlight.
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook('app:mounted', () => {
     const root = document.documentElement;
@@ -14,10 +14,20 @@ export default defineNuxtPlugin((nuxtApp) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     els.forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.top < window.innerHeight) { el.classList.add('in'); } else { io.observe(el); }
     });
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.addEventListener('pointermove', (e) => {
+        const card = (e.target as HTMLElement | null)?.closest?.('.card.hov') as HTMLElement | null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
+    }
   });
 });

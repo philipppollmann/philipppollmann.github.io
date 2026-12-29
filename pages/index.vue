@@ -20,18 +20,17 @@ useHead({
     { charset: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
     { name: 'description', content: 'Philipp Pollmann — Product Owner & Platform Engineer at Deutsche Telekom. Internal developer platforms and open-source AI on Kubernetes.' },
-    { name: 'theme-color', content: '#0c1511' },
-    { name: 'color-scheme', content: 'dark' },
+    { name: 'theme-color', content: '#fafafa' },
+    { name: 'color-scheme', content: 'light' },
     { property: 'og:title', content: 'Philipp Pollmann' },
     { property: 'og:description', content: 'Product Owner & Platform Engineer at Deutsche Telekom. Internal developer platforms and open-source AI on Kubernetes.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://philipp.pollmann.rocks' }
   ],
   link: [
-    { rel: 'preconnect', href: 'https://api.fontshare.com' },
-    { rel: 'preconnect', href: 'https://cdn.fontshare.com', crossorigin: '' },
-    { rel: 'stylesheet', href: 'https://api.fontshare.com/v2/css?f[]=gambetta@400,500&display=swap' },
-    { rel: 'stylesheet', href: 'https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap' }
+    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..800&display=swap' }
   ]
 });
 </script>
