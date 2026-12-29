@@ -1,6 +1,6 @@
 <template>
   <div class="site">
-    <main>
+    <main id="main">
       <HeroSection />
       <AboutSection />
       <CV />
@@ -20,8 +20,8 @@ useHead({
     { charset: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
     { name: 'description', content: 'Philipp Pollmann — Product Owner & Platform Engineer at Deutsche Telekom. Internal developer platforms and open-source AI on Kubernetes.' },
-    { name: 'theme-color', content: '#0a0908' },
-    { name: 'color-scheme', content: 'dark' },
+    { name: 'theme-color', content: '#f6f4ef' },
+    { name: 'color-scheme', content: 'light' },
     { property: 'og:title', content: 'Philipp Pollmann' },
     { property: 'og:description', content: 'Product Owner & Platform Engineer at Deutsche Telekom. Internal developer platforms and open-source AI on Kubernetes.' },
     { property: 'og:type', content: 'website' },
@@ -30,8 +30,7 @@ useHead({
   link: [
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap' },
-    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
+    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap' }
   ]
 });
 </script>

@@ -3,13 +3,14 @@ export default defineNuxtConfig({
       baseURL: '/',
       buildAssetsDir: 'assets',
       head: {
-          htmlAttrs: { lang: 'en', style: 'background:#0a0908' },
-          bodyAttrs: { style: 'background:#0a0908' },
+          htmlAttrs: { lang: 'en', style: 'background:#f6f4ef' },
+          bodyAttrs: { style: 'background:#f6f4ef' },
           style: [
-              { children: 'html,body{background:#0a0908;color:#ece7dd}' }
+              { children: 'html,body{background:#f6f4ef;color:#1b1a18}' }
           ],
           link: [
-              { rel: 'icon', type: 'image/png', href: '/P-Logo.png' }
+              { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+              { rel: 'alternate icon', href: '/favicon.ico' }
           ]
       }
   },
