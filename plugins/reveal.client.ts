@@ -1,7 +1,7 @@
 // Adds a `js` class (so reveals only hide content when JS runs), reveals
-// elements once as they enter the viewport, and drives the card spotlight.
+// elements once as they enter the viewport, and counts [data-to] numbers up once.
 export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.hook('app:mounted', () => {
+  nuxtApp.hook('app:suspense:resolve', () => {
     const root = document.documentElement;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const els = document.querySelectorAll<HTMLElement>('.reveal');
@@ -20,14 +20,27 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (r.top < window.innerHeight) { el.classList.add('in'); } else { io.observe(el); }
     });
 
-    if (window.matchMedia('(hover: hover)').matches) {
-      document.addEventListener('pointermove', (e) => {
-        const card = (e.target as HTMLElement | null)?.closest?.('.card.hov') as HTMLElement | null;
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--my', `${e.clientY - r.top}px`);
-      }, { passive: true });
-    }
+    // count-up: the final value is server-rendered; the animation only enhances it
+    const counters = document.querySelectorAll<HTMLElement>('[data-to]');
+    const ease = (t: number) => 1 - Math.pow(1 - t, 4);
+    const run = (el: HTMLElement) => {
+      const to = Number(el.dataset.to || 0);
+      const delay = Number(el.dataset.delay || 0);
+      setTimeout(() => {
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - t0) / 1600);
+          el.textContent = String(Math.round(to * ease(p)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, delay);
+    };
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { run(e.target as HTMLElement); co.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => { el.textContent = '0'; co.observe(el); });
   });
 });
