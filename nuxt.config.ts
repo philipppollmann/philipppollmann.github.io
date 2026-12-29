@@ -3,11 +3,18 @@ export default defineNuxtConfig({
       baseURL: '/',
       buildAssetsDir: 'assets',
       head: {
+          htmlAttrs: { lang: 'en', style: 'background:#0a0908' },
+          bodyAttrs: { style: 'background:#0a0908' },
+          style: [
+              { children: 'html,body{background:#0a0908;color:#ece7dd}' }
+          ],
           link: [
               { rel: 'icon', type: 'image/png', href: '/P-Logo.png' }
           ]
       }
   },
+
+  css: ['~/assets/css/site.css'],
 
   nitro: {
       output: {

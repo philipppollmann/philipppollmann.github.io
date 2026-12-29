@@ -1,67 +1,49 @@
 <template>
-  <section id="about" class="relative py-24 md:py-32 px-6">
-    <div class="max-w-5xl mx-auto">
-      <div class="reveal mb-14 md:mb-16">
-        <p class="eyebrow" style="color: var(--c-teal)"><span class="no">01</span>About</p>
-        <h2 class="mt-4 text-4xl md:text-5xl font-medium text-[var(--ink)] leading-tight">
-          A bit about me
-        </h2>
-      </div>
+  <section id="about" class="about">
+    <!-- Manifesto: words fill from grey to ivory as you scroll -->
+    <div class="wrap statement-wrap">
+      <p class="label reveal"><span class="sec-index"><b>01</b></span>&nbsp;/&nbsp;About</p>
+      <p ref="statementEl" class="statement" :aria-label="statement">
+        <span v-for="(w, i) in words" :key="i" class="w" aria-hidden="true">{{ w }}</span>
+      </p>
+      <p class="statement-sub reveal">
+        Product owner of the Innovation Platform at GSUS.<br>
+        <span class="muted">Leading seven DevOps engineers, and staying hands-on.</span>
+      </p>
+    </div>
 
-      <div class="grid md:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-start">
-        <!-- Prose -->
-        <div class="reveal space-y-6 text-lg text-[var(--ink-soft)] leading-relaxed">
+    <!-- Panel -->
+    <div class="wrap">
+      <div class="panel reveal">
+        <div class="panel-copy">
+          <h2 class="h2">A bit<br><span class="serif">about me</span></h2>
           <p>
-            I'm a platform engineer at
-            <span class="text-[var(--ink)] font-medium">Deutsche Telekom</span> and product owner of the
-            <span class="text-[var(--ink)] font-medium">Innovation Platform</span> — a cloud-agnostic
-            platform engineering platform at GSUS. I lead a team of seven DevOps engineers and stay
-            hands-on, working the tickets right alongside them.
+            I'm a platform engineer at Deutsche Telekom and product owner of the Innovation Platform,
+            a cloud-agnostic platform engineering platform at GSUS. Day to day that means an internal
+            developer platform on Kubernetes, from GitOps and policy automation to running open-source
+            AI models in production.
           </p>
           <p>
-            Day to day that means an internal developer platform on Kubernetes — from GitOps and
-            policy automation to running open-source AI models in production.
-          </p>
-          <p>
-            My work lives where engineering meets people: making complex systems simple, reliable
-            and pleasant to use. I like clean architecture, thoughtful automation, and the quiet
-            satisfaction of something that just works.
-          </p>
-          <p>
-            On the side I'm finishing a master's in AI &amp; Business Analytics — and outside of work
-            you'll usually find me running, on my road bike, or dialing in an espresso at home.
+            On the side I'm finishing a master's in AI &amp; Business Analytics. Outside of work you'll
+            usually find me running, on my road bike, or dialing in an espresso at home.
           </p>
         </div>
 
-        <!-- Facts panel -->
-        <div class="reveal" style="transition-delay: .1s">
-          <div class="fact-card">
-            <dl class="divide-y divide-[var(--line)]">
-              <div class="fact-row">
-                <dt>Role</dt>
-                <dd>Product Owner &amp; Platform Engineer</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Company</dt>
-                <dd>Deutsche Telekom AG · GSUS</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Team</dt>
-                <dd>Leading 7 DevOps Engineers (hands-on)</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Focus</dt>
-                <dd>Platform Engineering &amp; AI/MLOps</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Studying</dt>
-                <dd>M.Sc. AI &amp; Business Analytics</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Based in</dt>
-                <dd>Cologne, Germany</dd>
-              </div>
-            </dl>
+        <dl class="facts">
+          <div v-for="f in facts" :key="f.k" class="fact">
+            <dt class="label">{{ f.k }}</dt>
+            <dd>{{ f.v }}</dd>
+          </div>
+        </dl>
+
+        <div class="stats">
+          <div class="stat stat--light">
+            <span class="stat-n">7</span>
+            <span class="stat-l">DevOps engineers, led hands-on</span>
+          </div>
+          <div class="stat">
+            <span class="stat-n">M.Sc.</span>
+            <span class="stat-l">AI &amp; Business Analytics, FOM Cologne</span>
           </div>
         </div>
       </div>
@@ -69,67 +51,98 @@
   </section>
 </template>
 
-<script>
-export default {
-  name: 'AboutSection',
-  mounted() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    this.$el.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  }
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue';
+
+const statement = 'My work lives where engineering meets people: making complex systems simple, reliable and pleasant to use. Clean architecture, thoughtful automation, and the quiet satisfaction of something that just works.';
+const words = statement.split(' ');
+const facts = [
+  { k: 'Role', v: 'Product Owner & Platform Engineer' },
+  { k: 'Company', v: 'Deutsche Telekom AG · GSUS' },
+  { k: 'Team', v: 'Leading 7 DevOps Engineers (hands-on)' },
+  { k: 'Focus', v: 'Platform Engineering & AI/MLOps' },
+  { k: 'Studying', v: 'M.Sc. AI & Business Analytics' },
+  { k: 'Based in', v: 'Cologne, Germany' }
+];
+
+const statementEl = ref(null);
+let raf = 0;
+let spans = [];
+
+function paint() {
+  raf = 0;
+  const el = statementEl.value;
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+  // 0 when the block's top hits 85% of the viewport, 1 when its bottom reaches 45%
+  const start = vh * 0.85;
+  const end = vh * 0.45;
+  const p = Math.min(1, Math.max(0, (start - r.top) / ((start - end) + r.height)));
+  const n = spans.length;
+  const edge = 3;
+  const head = p * (n + edge);
+  spans.forEach((s, i) => {
+    const v = Math.min(1, Math.max(0, (head - i) / edge));
+    s.style.opacity = (0.26 + 0.74 * v).toFixed(3);
+  });
 }
+const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+
+onMounted(() => {
+  spans = [...statementEl.value.querySelectorAll('.w')];
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  paint();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+});
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll);
+  window.removeEventListener('resize', onScroll);
+  cancelAnimationFrame(raf);
+});
 </script>
 
 <style scoped>
-.fact-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  padding: 0.5rem 1.75rem;
-  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.04), 0 12px 32px rgba(22, 22, 22, 0.05);
-  transition: transform 0.4s var(--spring), box-shadow 0.3s ease;
+.about { padding: clamp(112px, 13vw, 176px) 0 clamp(96px, 11vw, 150px); }
+.statement-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.statement {
+  width: 100%;
+  margin-top: 36px; max-width: 54rem;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem); line-height: 1.28; letter-spacing: -0.03em; font-weight: 400; color: var(--ink);
 }
+.w { display: inline-block; margin-right: .26em; opacity: 1; transition: opacity .25s linear; }
+.statement-sub { margin-top: clamp(56px, 8vw, 120px); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink-80); }
 
-.fact-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.04), 0 16px 36px rgba(22, 22, 22, 0.08);
+.panel {
+  margin-top: clamp(96px, 11vw, 160px);
+  border: 1px solid var(--line-2); border-radius: 14px; padding: clamp(24px, 3.4vw, 48px);
+  display: grid; gap: clamp(32px, 4vw, 56px);
+  grid-template-columns: 1fr;
 }
-
-.fact-row dd {
-  transition: color 0.2s ease;
+@media (min-width: 1000px) {
+  .panel { grid-template-columns: 1.15fr 1fr; grid-template-areas: "copy facts" "stats facts"; }
+  .panel-copy { grid-area: copy; } .facts { grid-area: facts; } .stats { grid-area: stats; }
 }
+.panel-copy p { margin-top: 22px; max-width: 34rem; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.panel-copy p:first-of-type { margin-top: 32px; }
 
-.fact-row:hover dd { color: var(--c-teal); }
+.facts { background: var(--surface); border-radius: 10px; padding: 8px 28px; }
+.fact { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.fact:last-child { border-bottom: 0; }
+.fact dt { font-size: 10.5px; color: var(--faint); }
+.fact dd { margin-top: 8px; font-size: 16px; color: var(--ink); font-weight: 500; letter-spacing: -0.015em; transition: color .25s var(--ease-state); }
+.fact:hover dd { color: var(--accent); }
 
-.fact-row {
-  padding: 1.1rem 0;
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: end; }
+.stat {
+  min-height: 168px; border-radius: 10px; padding: 20px; background: var(--surface-2);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  transition: transform .4s var(--ease);
 }
-
-.fact-row dt {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-bottom: 0.3rem;
-}
-
-.fact-row dd {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(26px) scale(0.985);
-  transition: opacity 0.8s var(--spring), transform 0.8s var(--spring);
-}
-
-.reveal.in { opacity: 1; transform: translateY(0) scale(1); }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
-}
+.stat:hover { transform: translateY(-4px); }
+.stat--light { background: #d9d3c7; color: #0a0908; }
+.stat-n { font-size: clamp(44px, 5vw, 64px); line-height: .9; font-weight: 300; letter-spacing: -0.04em; }
+.stat-l { font-size: 13px; line-height: 1.4; max-width: 18ch; color: var(--muted); }
+.stat--light .stat-l { color: #4a463f; }
 </style>

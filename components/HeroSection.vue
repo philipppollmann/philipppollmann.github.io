@@ -1,319 +1,129 @@
 <template>
-  <section class="relative overflow-hidden">
-    <!-- soft pastel gradient backdrop -->
-    <div class="hero-aura" aria-hidden="true"></div>
-
-    <div class="max-w-6xl mx-auto px-6 pt-40 pb-20 lg:pt-48 lg:pb-24">
-      <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 lg:gap-20 items-center">
-
-        <!-- Text -->
-        <div class="reveal">
-          <span class="eyebrow inline-flex items-center gap-2.5">
-            <span class="dot"></span>
-            Open to new projects
-          </span>
-
-          <h1 class="mt-8 text-[3.6rem] md:text-7xl lg:text-[6rem] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--ink)]">
-            Philipp<br>
-            <span class="name-grad">Pollmann</span>
-          </h1>
-
-          <p class="mt-8 text-lg md:text-xl text-[var(--ink-soft)] max-w-xl leading-relaxed">
-            Platform engineer at Deutsche Telekom, based in
-            <span class="text-[var(--ink)] font-medium">Cologne, Germany</span>. I build internal
-            developer platforms and run open-source AI models on Kubernetes — and I care as much
-            about how things feel as how they work.
-          </p>
-
-          <div class="mt-10 flex flex-wrap items-center gap-3">
-            <a href="#contact" class="btn-primary group">
-              Get in touch
-              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#cv" class="btn-ghost">View my CV</a>
-          </div>
-
-          <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-[var(--ink-faint)]">
-            <span class="flex items-center gap-2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              Cologne, Germany
-            </span>
-            <span class="hidden sm:block w-px h-4 bg-[var(--line)]"></span>
-            <span>Cloud-native platforms &amp; automation</span>
-          </div>
-        </div>
-
-        <!-- Portrait -->
-        <div class="reveal relative mx-auto lg:mx-0 w-fit" style="transition-delay: .12s">
-          <span class="float-shape float-shape--amber" aria-hidden="true"></span>
-          <span class="float-shape float-shape--teal" aria-hidden="true"></span>
-          <div class="portrait-arch-bg"></div>
-          <div class="portrait-arch">
-            <img
-              src="https://avatars.githubusercontent.com/u/17802232?v=4"
-              alt="Philipp Pollmann"
-              class="h-full w-full object-cover"
-            />
-          </div>
-        </div>
-
-      </div>
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <video ref="vid" class="hero-video" :class="{ ready }"
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_005636_b3cfb8b5-d8a7-4627-b543-4194e24ab5b7.mp4"
+             autoplay muted loop playsinline preload="auto"
+             @loadeddata="ready = true"></video>
     </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-    <!-- tech marquee -->
-    <div class="marquee reveal" aria-hidden="true">
-      <div class="marquee-track">
-        <span v-for="n in 2" :key="n" class="marquee-group">
-          <span v-for="item in marqueeItems" :key="item + n" class="marquee-item">
-            {{ item }}<i class="marquee-star">✦</i>
-          </span>
-        </span>
+    <div class="hero-inner wrap">
+      <div class="hero-top">
+        <p class="label rise" style="--d:.25s"><span class="dot"></span>Open to new projects</p>
+        <p class="label rise hero-clock" style="--d:.32s">Cologne, Germany<span class="clock" aria-label="Local time in Cologne">{{ time }}</span></p>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        <span class="line"><span style="--d:.35s">Philipp</span></span>
+        <span class="line"><span class="serif" style="--d:.47s">Pollmann</span></span>
+      </h1>
+
+      <div class="hero-body">
+        <p class="hero-lede rise" style="--d:.7s">
+          Platform engineer at Deutsche Telekom. I build internal developer platforms and run
+          open-source AI on Kubernetes, and care as much about how things <em class="serif">feel</em> as how they work.
+        </p>
+        <div class="hero-ctas rise" style="--d:.85s">
+          <a href="#contact" class="btn btn-solid">Get in touch<span class="arrow-disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+          <a href="#cv" class="btn btn-ghost">View my CV</a>
+        </div>
+      </div>
+
+      <div class="hero-bar rise" style="--d:1s">
+        <span class="label">Product Owner &amp; Platform Engineer</span>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+          <span class="label">Scroll</span>
+          <span class="cue-disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </a>
+        <span class="label hero-bar-right">Deutsche Telekom AG <span class="muted-2">· GSUS</span></span>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 
-const marqueeItems = [
-  'Kubernetes', 'GitOps', 'ArgoCD', 'Terraform', 'Spotify Backstage',
-  'vLLM', 'Open-source LLMs', 'Kyverno', 'Grafana', 'Vue & Nuxt', 'Platform Engineering'
-];
+const ready = ref(false);
+const time = ref('');
+const vid = ref(null);
+let timer;
+
+const fmt = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(new Date());
 
 onMounted(() => {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  time.value = fmt();
+  timer = setInterval(() => { time.value = fmt(); }, 20000);
+  const v = vid.value;
+  if (v && v.readyState >= 2) ready.value = true;
+  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause();
 });
+onUnmounted(() => clearInterval(timer));
 </script>
 
 <style scoped>
-.name-grad {
-  background-image: linear-gradient(105deg, var(--c-blue), var(--c-plum), var(--c-teal), var(--c-blue));
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: nameShift 9s ease-in-out infinite;
+.hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; overflow: hidden; isolation: isolate; }
+.hero-media {
+  position: absolute; top: 0; bottom: 0; left: 28%; right: -6%; z-index: -2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
 }
-
-@keyframes nameShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.float-shape {
-  position: absolute;
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.float-shape--amber {
-  top: -26px;
-  right: -30px;
-  width: 74px;
-  height: 74px;
-  background: var(--c-blue);
-  opacity: 0.4;
-  border-radius: 58% 42% 55% 45% / 50% 58% 42% 50%;
-  animation: floatA 7s ease-in-out infinite;
-}
-
-.float-shape--teal {
-  bottom: -20px;
-  left: -36px;
-  width: 56px;
-  height: 56px;
-  background: var(--c-teal);
-  opacity: 0.35;
-  border-radius: 45% 55% 48% 52% / 55% 45% 55% 45%;
-  animation: floatB 9s ease-in-out infinite;
-}
-
-.marquee {
-  position: relative;
-  z-index: 2;
-  padding-bottom: 2.5rem;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 36s linear infinite;
-}
-
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.marquee-star {
-  font-style: normal;
-  font-size: 0.6rem;
-  color: var(--accent);
-  opacity: 0.7;
-  margin: 0 1.6rem;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 15px 28px;
-  border-radius: 9999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 500;
-  box-shadow: 0 8px 24px rgba(33, 31, 28, 0.18);
-  transition: transform 0.3s var(--spring), background 0.2s ease, box-shadow 0.3s ease;
-}
-
-.btn-arrow {
-  width: 17px;
-  height: 17px;
-  transition: transform 0.35s var(--spring);
-}
-
-.btn-primary:hover .btn-arrow { transform: translateX(4px); }
-
-.btn-primary:hover {
-  background: #000;
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 14px 32px rgba(33, 31, 28, 0.26);
-}
-
-.btn-primary:active { transform: scale(0.97); }
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  padding: 13px 26px;
-  border-radius: 9999px;
-  border: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  font-weight: 500;
-  background: var(--surface);
-}
-
-.btn-ghost:hover {
-  border-color: var(--ink-soft);
-  color: var(--ink);
-}
-
-.portrait-arch {
-  position: relative;
-  width: 320px;
-  height: 400px;
-  border-radius: 1.5rem;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.06), 0 24px 48px rgba(22, 22, 22, 0.14);
-  z-index: 2;
-}
-
-.portrait-arch-bg {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  width: 320px;
-  height: 400px;
-  border-radius: 1.5rem;
-  background: linear-gradient(150deg, var(--c-blue), var(--c-plum));
-  opacity: 0.35;
-  z-index: 1;
-}
-
-@media (min-width: 1024px) {
-  .portrait-arch, .portrait-arch-bg { width: 360px; height: 450px; border-radius: 1.5rem; }
-}
-
-/* large soft flowing aurora — the Wispr signature */
-.hero-aura {
-  position: absolute;
-  top: -25%;
-  right: -15%;
-  width: 90%;
-  height: 150%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(32% 38% at 62% 16%, color-mix(in srgb, var(--c-blue) 42%, transparent) 0%, transparent 68%),
-    radial-gradient(36% 42% at 80% 50%, color-mix(in srgb, var(--c-plum) 36%, transparent) 0%, transparent 70%),
-    radial-gradient(36% 42% at 46% 72%, color-mix(in srgb, var(--c-teal) 30%, transparent) 0%, transparent 70%);
-  filter: blur(56px);
-  opacity: 0.5;
-  animation: aura 22s ease-in-out infinite alternate;
-}
-
-@keyframes aura {
-  0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50%  { transform: translate(-3%, 2%) scale(1.08) rotate(4deg); }
-  100% { transform: translate(2%, -2%) scale(1.04) rotate(-3deg); }
-}
-
-@media (max-width: 1023px) {
-  .hero-aura { width: 130%; right: -25%; top: -12%; height: 90%; opacity: 0.35; }
-}
-
-@keyframes floatA {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(8deg); }
-}
-
-@keyframes floatB {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(12px) translateX(-8px); }
-}
-
-.reveal {
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%;
   opacity: 0;
-  transform: translateY(26px) scale(0.985);
-  transition: opacity 0.8s var(--spring), transform 0.8s var(--spring);
+}
+.hero-video.ready { animation: vidIn 1.8s var(--ease) both; }
+@keyframes vidIn { from { opacity: 0; transform: scale(1.06); } to { opacity: .92; transform: scale(1); } }
+.hero-scrim {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 9, 8, .72) 0%, rgba(10, 9, 8, .25) 55%, rgba(10, 9, 8, 0) 100%),
+    linear-gradient(180deg, rgba(10, 9, 8, .5) 0%, rgba(10, 9, 8, 0) 26%, rgba(10, 9, 8, 0) 74%, #0a0908 100%);
 }
 
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
+.hero-inner { display: flex; flex-direction: column; padding-top: 112px; padding-bottom: 28px; min-height: inherit; }
+.hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.clock { margin-left: 10px; color: var(--faint); font-variant-numeric: tabular-nums; min-width: 5ch; }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
-  .hero-aura, .name-grad, .float-shape, .marquee-track { animation: none; }
+.hero-title {
+  margin-top: clamp(40px, 9vh, 96px);
+  font-size: clamp(3.6rem, 13vw, 10.5rem); line-height: .9; letter-spacing: -0.05em; font-weight: 500;
+  text-shadow: 0 16px 38px rgba(0, 0, 0, .32);
+}
+.hero-title .line { display: block; overflow: hidden; padding: 0 .06em .08em 0; margin-bottom: -.08em; }
+.hero-title .line > span { display: inline-block; animation: lineUp 1.05s var(--ease) both; animation-delay: var(--d); }
+.hero-title .serif { color: var(--muted); letter-spacing: -0.03em; padding-left: .04em; }
+@keyframes lineUp { from { transform: translateY(112%); } }
+
+.hero-body { margin-top: clamp(28px, 4vh, 44px); display: flex; flex-direction: column; gap: 28px; max-width: 30rem; }
+.hero-lede { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: var(--ink-80); text-shadow: 0 2px 18px rgba(0, 0, 0, .42); }
+.hero-lede .serif { color: var(--ink); font-size: 1.12em; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hero-bar {
+  margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+}
+.hero-bar-right { justify-self: end; }
+.muted-2 { color: var(--faint); margin-left: .4em; }
+.scroll-cue { display: inline-flex; align-items: center; gap: 12px; padding: 4px; border-radius: 999px; }
+.cue-disc { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #0a0908; transition: transform .3s var(--ease); }
+.scroll-cue:hover .cue-disc { transform: translateY(3px); }
+
+.rise { animation: rise .9s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); filter: blur(8px); } }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 96px; padding-bottom: 22px; }
+  .hero-media { left: -55%; right: -55%; top: 44%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+  .hero-video { object-position: 50% 60%; }
+  .hero-scrim { background: linear-gradient(180deg, rgba(10, 9, 8, .55) 0%, rgba(10, 9, 8, .15) 40%, rgba(10, 9, 8, .1) 70%, #0a0908 100%); }
+  .hero-title { margin-top: 48px; font-size: clamp(3.4rem, 18vw, 5rem); }
+  .hero-clock { display: none; }
+  .hero-bar { grid-template-columns: 1fr auto; }
+  .hero-bar > .label:first-child { display: none; }
+  .scroll-cue { order: 2; }
+  .hero-bar-right { justify-self: start; font-size: 10.5px; }
 }
 </style>
