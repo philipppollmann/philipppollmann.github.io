@@ -1,319 +1,106 @@
 <template>
-  <section class="relative overflow-hidden">
-    <!-- soft pastel gradient backdrop -->
-    <div class="hero-aura" aria-hidden="true"></div>
-
-    <div class="max-w-6xl mx-auto px-6 pt-40 pb-20 lg:pt-48 lg:pb-24">
-      <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 lg:gap-20 items-center">
-
-        <!-- Text -->
-        <div class="reveal">
-          <span class="eyebrow inline-flex items-center gap-2.5">
-            <span class="dot"></span>
-            Open to new projects
-          </span>
-
-          <h1 class="mt-8 text-[3.6rem] md:text-7xl lg:text-[6rem] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--ink)]">
-            Philipp<br>
-            <span class="name-grad">Pollmann</span>
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">
+            <span class="line"><span style="--d:.1s">Philipp</span></span>
+            <span class="line"><span style="--d:.2s">Pollmann</span></span>
           </h1>
-
-          <p class="mt-8 text-lg md:text-xl text-[var(--ink-soft)] max-w-xl leading-relaxed">
-            Platform engineer at Deutsche Telekom, based in
-            <span class="text-[var(--ink)] font-medium">Cologne, Germany</span>. I build internal
-            developer platforms and run open-source AI models on Kubernetes — and I care as much
-            about how things feel as how they work.
+          <p class="hero-role">Product Owner &amp; Platform Engineer at Deutsche&nbsp;Telekom</p>
+          <p class="hero-value">
+            I’m responsible for the Innovation Platform: its strategy, its roadmap and the team of 11 behind it.
           </p>
-
-          <div class="mt-10 flex flex-wrap items-center gap-3">
-            <a href="#contact" class="btn-primary group">
+          <div class="hero-cta">
+            <a href="mailto:contact@philipppollmann.de" class="btn btn-primary">
               Get in touch
-              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="#cv" class="btn-ghost">View my CV</a>
-          </div>
-
-          <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-[var(--ink-faint)]">
-            <span class="flex items-center gap-2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              Cologne, Germany
-            </span>
-            <span class="hidden sm:block w-px h-4 bg-[var(--line)]"></span>
-            <span>Cloud-native platforms &amp; automation</span>
+            <a href="https://de.linkedin.com/in/philipp-pollmann-5a3754206" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+              LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
 
-        <!-- Portrait -->
-        <div class="reveal relative mx-auto lg:mx-0 w-fit" style="transition-delay: .12s">
-          <span class="float-shape float-shape--amber" aria-hidden="true"></span>
-          <span class="float-shape float-shape--teal" aria-hidden="true"></span>
-          <div class="portrait-arch-bg"></div>
-          <div class="portrait-arch">
-            <img
-              src="https://avatars.githubusercontent.com/u/17802232?v=4"
-              alt="Philipp Pollmann"
-              class="h-full w-full object-cover"
-            />
+        <div class="hero-side">
+          <div class="portrait">
+            <img src="/philipp-pollmann.webp" width="460" height="460" alt="Portrait of Philipp Pollmann" fetchpriority="high" decoding="async">
           </div>
+          <dl class="hero-now">
+            <div><dt>Studying</dt><dd>M.Sc. AI &amp; Business Analytics</dd></div>
+            <div><dt>Based in</dt><dd>Cologne, open to remote</dd></div>
+          </dl>
         </div>
-
       </div>
-    </div>
 
-    <!-- tech marquee -->
-    <div class="marquee reveal" aria-hidden="true">
-      <div class="marquee-track">
-        <span v-for="n in 2" :key="n" class="marquee-group">
-          <span v-for="item in marqueeItems" :key="item + n" class="marquee-item">
-            {{ item }}<i class="marquee-star">✦</i>
-          </span>
-        </span>
-      </div>
+      <dl class="facts">
+        <div v-for="(f, i) in facts" :key="f.l" class="fact" :style="`--d:${0.6 + i * 0.07}s`">
+          <dt class="fact-l">{{ f.l }}</dt>
+          <dd class="fact-v tnum">
+            <span v-if="f.pre" class="fact-pre">{{ f.pre }}</span><span v-if="f.n" :data-to="f.n" :data-delay="600 + i * 70">{{ f.n }}</span><span v-else>{{ f.v }}</span>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
 
 <script setup>
-import { onMounted } from 'vue';
-
-const marqueeItems = [
-  'Kubernetes', 'GitOps', 'ArgoCD', 'Terraform', 'Spotify Backstage',
-  'vLLM', 'Open-source LLMs', 'Kyverno', 'Grafana', 'Vue & Nuxt', 'Platform Engineering'
+const facts = [
+  { n: 11, l: 'People in the team I lead, internal and external' },
+  { pre: '~', n: 30, l: 'Projects running on our platform' },
+  { pre: '~', n: 600, l: 'People using it' },
+  { v: '2021', l: 'Joined Deutsche Telekom' }
 ];
-
-onMounted(() => {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-});
 </script>
 
 <style scoped>
-.name-grad {
-  background-image: linear-gradient(105deg, var(--c-blue), var(--c-plum), var(--c-teal), var(--c-blue));
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: nameShift 9s ease-in-out infinite;
+.hero { padding: clamp(104px, 14vh, 144px) 0 clamp(56px, 6vw, 80px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.hero-side { order: -1; }
+.hero-title { font-weight: 600; font-size: clamp(3.6rem, 9.4vw, 8.5rem); line-height: .94; letter-spacing: -0.05em; color: var(--ink); margin-left: -.05em; }
+.hero-title .line { display: block; overflow: hidden; padding: 0 .06em .14em .01em; margin-bottom: -.14em; }
+.hero-title .line > span { display: inline-block; animation: lineUp 1.05s var(--ease) both; animation-delay: var(--d); }
+
+.portrait { width: 112px; aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: #a79a88; animation: portraitIn 1.1s .15s var(--ease) both; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; animation: portraitZoom 1.6s .15s var(--ease) both; }
+.hero-now { display: none; }
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; }
+  .hero-copy { grid-column: 1 / 9; }
+  .hero-side { order: 0; grid-column: 9 / 13; }
+  .portrait { width: 100%; max-width: 360px; margin-left: auto; border-radius: 20px; }
+  .hero-now { display: grid; max-width: 360px; margin: 20px 0 0 auto; animation: fadeUp .9s .55s var(--ease) both; }
 }
-
-@keyframes nameShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+.hero-now > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.hero-now > div + div { border-top: 1px solid var(--line); }
+.hero-now dt { font-size: 15px; color: var(--faint); }
+.hero-now dd { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); text-align: right; }
+.hero-role {
+  margin-top: clamp(24px, 3vw, 40px);
+  font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink);
+  animation: fadeUp .9s .35s var(--ease) both;
 }
-
-.float-shape {
-  position: absolute;
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
+.hero-value {
+  margin-top: 12px; max-width: 34rem; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; color: var(--muted);
+  animation: fadeUp .9s .43s var(--ease) both;
 }
+.hero-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; animation: fadeUp .9s .5s var(--ease) both; }
 
-.float-shape--amber {
-  top: -26px;
-  right: -30px;
-  width: 74px;
-  height: 74px;
-  background: var(--c-blue);
-  opacity: 0.4;
-  border-radius: 58% 42% 55% 45% / 50% 58% 42% 50%;
-  animation: floatA 7s ease-in-out infinite;
+.facts {
+  margin: clamp(48px, 5vw, 72px) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-2);
 }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fact { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: 26px 24px 4px 0; animation: fadeUp 1s var(--ease) both; animation-delay: var(--d); }
+@media (min-width: 900px) { .fact + .fact { padding-left: 28px; border-left: 1px solid var(--line); } }
+@media (max-width: 899px) { .fact:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); } .fact:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; } }
+.fact-v { margin: 0; font-weight: 600; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.045em; color: var(--ink); }
+.fact-pre { color: var(--faint); font-weight: 500; margin-right: .04em; }
+.fact-l { font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 17rem; }
 
-.float-shape--teal {
-  bottom: -20px;
-  left: -36px;
-  width: 56px;
-  height: 56px;
-  background: var(--c-teal);
-  opacity: 0.35;
-  border-radius: 45% 55% 48% 52% / 55% 45% 55% 45%;
-  animation: floatB 9s ease-in-out infinite;
-}
-
-.marquee {
-  position: relative;
-  z-index: 2;
-  padding-bottom: 2.5rem;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 36s linear infinite;
-}
-
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.marquee-star {
-  font-style: normal;
-  font-size: 0.6rem;
-  color: var(--accent);
-  opacity: 0.7;
-  margin: 0 1.6rem;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 15px 28px;
-  border-radius: 9999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 500;
-  box-shadow: 0 8px 24px rgba(33, 31, 28, 0.18);
-  transition: transform 0.3s var(--spring), background 0.2s ease, box-shadow 0.3s ease;
-}
-
-.btn-arrow {
-  width: 17px;
-  height: 17px;
-  transition: transform 0.35s var(--spring);
-}
-
-.btn-primary:hover .btn-arrow { transform: translateX(4px); }
-
-.btn-primary:hover {
-  background: #000;
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 14px 32px rgba(33, 31, 28, 0.26);
-}
-
-.btn-primary:active { transform: scale(0.97); }
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  padding: 13px 26px;
-  border-radius: 9999px;
-  border: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  font-weight: 500;
-  background: var(--surface);
-}
-
-.btn-ghost:hover {
-  border-color: var(--ink-soft);
-  color: var(--ink);
-}
-
-.portrait-arch {
-  position: relative;
-  width: 320px;
-  height: 400px;
-  border-radius: 1.5rem;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.06), 0 24px 48px rgba(22, 22, 22, 0.14);
-  z-index: 2;
-}
-
-.portrait-arch-bg {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  width: 320px;
-  height: 400px;
-  border-radius: 1.5rem;
-  background: linear-gradient(150deg, var(--c-blue), var(--c-plum));
-  opacity: 0.35;
-  z-index: 1;
-}
-
-@media (min-width: 1024px) {
-  .portrait-arch, .portrait-arch-bg { width: 360px; height: 450px; border-radius: 1.5rem; }
-}
-
-/* large soft flowing aurora — the Wispr signature */
-.hero-aura {
-  position: absolute;
-  top: -25%;
-  right: -15%;
-  width: 90%;
-  height: 150%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(32% 38% at 62% 16%, color-mix(in srgb, var(--c-blue) 42%, transparent) 0%, transparent 68%),
-    radial-gradient(36% 42% at 80% 50%, color-mix(in srgb, var(--c-plum) 36%, transparent) 0%, transparent 70%),
-    radial-gradient(36% 42% at 46% 72%, color-mix(in srgb, var(--c-teal) 30%, transparent) 0%, transparent 70%);
-  filter: blur(56px);
-  opacity: 0.5;
-  animation: aura 22s ease-in-out infinite alternate;
-}
-
-@keyframes aura {
-  0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50%  { transform: translate(-3%, 2%) scale(1.08) rotate(4deg); }
-  100% { transform: translate(2%, -2%) scale(1.04) rotate(-3deg); }
-}
-
-@media (max-width: 1023px) {
-  .hero-aura { width: 130%; right: -25%; top: -12%; height: 90%; opacity: 0.35; }
-}
-
-@keyframes floatA {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(8deg); }
-}
-
-@keyframes floatB {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(12px) translateX(-8px); }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(26px) scale(0.985);
-  transition: opacity 0.8s var(--spring), transform 0.8s var(--spring);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
-  .hero-aura, .name-grad, .float-shape, .marquee-track { animation: none; }
-}
+@keyframes lineUp { from { transform: translate3d(0, 105%, 0); } }
+@keyframes portraitIn { from { opacity: 0; clip-path: inset(100% 0 0 0 round 20px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 20px); } }
+@keyframes portraitZoom { from { transform: scale(1.12); } }
+@keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
 </style>

@@ -3,11 +3,19 @@ export default defineNuxtConfig({
       baseURL: '/',
       buildAssetsDir: 'assets',
       head: {
+          htmlAttrs: { lang: 'en', style: 'background:#fafafa' },
+          bodyAttrs: { style: 'background:#fafafa' },
+          style: [
+              { children: 'html,body{background:#fafafa;color:#121417}' }
+          ],
           link: [
-              { rel: 'icon', type: 'image/png', href: '/P-Logo.png' }
+              { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+              { rel: 'alternate icon', href: '/favicon.ico' }
           ]
       }
   },
+
+  css: ['~/assets/css/site.css'],
 
   nitro: {
       output: {
@@ -19,9 +27,7 @@ export default defineNuxtConfig({
   components: true,
 
   modules: [
-      '@nuxtjs/tailwindcss',
-      '@nuxtjs/color-mode',
-      '@invictus.codes/nuxt-vuetify'
+      '@nuxtjs/tailwindcss'
   ],
 
   vite: {
@@ -30,17 +36,6 @@ export default defineNuxtConfig({
               protocol: 'ws',
               host: 'localhost'
           }
-      }
-  },
-
-  vuetify: {
-      vuetifyOptions: {},
-      moduleOptions: {
-          treeshaking: false,
-          useIconCDN: false,
-          styles: true,
-          autoImport: true,
-          useVuetifyLabs: false,
       }
   },
 
